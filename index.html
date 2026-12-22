@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
   <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1b2e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Stickman Smash">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Stickman Smash Cricket</title>
@@ -61,6 +69,24 @@
     window.addEventListener("wheel", function (e) { e.preventDefault(); }, { passive: false });
     window.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     canvas.addEventListener("pointerdown", function () { window.focus(); canvas.focus(); });
+
+    // Phones and tablets: a tap puts the page in full screen and turns the screen sideways. Browsers allow this only
+    // straight after a tap. Android does it; iPhones have no full screen for web pages, so there nothing happens.
+    // Not when the game was opened from its Home Screen icon, because then it is full screen already.
+    if (matchMedia("(pointer: coarse)").matches && !matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches) {
+      var askedAt = -1e9;
+      var fullScreen = function () {
+        var el = document.documentElement, ask = el.requestFullscreen || el.webkitRequestFullscreen;
+        // one tap gives a touchend and a click: ask once; and never wait on an answer that may not come
+        if (!ask || document.fullscreenElement || document.webkitFullscreenElement || performance.now() - askedAt < 1000) return;
+        askedAt = performance.now();
+        Promise.resolve(ask.call(el, { navigationUI: "hide" }))
+          .then(function () { if (screen.orientation && screen.orientation.lock) return screen.orientation.lock("landscape"); })
+          .catch(function () {});
+      };
+      window.addEventListener("touchend", fullScreen, { capture: true, passive: true });
+      window.addEventListener("click", fullScreen, true);
+    }
 
     // The game's files come in zipped pieces (see tools/pack_pages.py): fetch them all, join and unpack each file,
     // then hand Unity the unpacked files.
