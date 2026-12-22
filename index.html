@@ -90,7 +90,7 @@
 
     // The game's files come in zipped pieces (see tools/pack_pages.py): fetch them all, join and unpack each file,
     // then hand Unity the unpacked files.
-    var pieces = {"data": ["data-afe0aa30-1.bin", "data-afe0aa30-2.bin", "data-afe0aa30-3.bin", "data-afe0aa30-4.bin", "data-afe0aa30-5.bin"], "wasm": ["wasm-acd6cae6-1.bin", "wasm-acd6cae6-2.bin"], "framework": ["framework-951cc6e5-1.bin"]}, total = 50181565, got = 0;
+    var pieces = {"data": ["data-53f2d64f-1.bin", "data-53f2d64f-2.bin", "data-53f2d64f-3.bin", "data-53f2d64f-4.bin", "data-53f2d64f-5.bin"], "wasm": ["wasm-464f3af2-1.bin", "wasm-464f3af2-2.bin"], "framework": ["framework-83b1f01c-1.bin"]}, total = 49510003, got = 0;
     function fetchAll(list) {
       return Promise.all(list.map(function (url) {
         return fetch(url).then(function (r) {
@@ -128,7 +128,7 @@
     };
 
     var script = document.createElement("script");
-    script.src = "loader-ed5230b9.js";
+    script.src = "loader-9d7edf95.js";
     script.onerror = function () { stop("The game could not be loaded. Please check your connection and reload the page."); };
     script.onload = function () {
       if (typeof DecompressionStream === "undefined") { stop("This browser is too old for the game. Please update it and reload the page."); return; }
